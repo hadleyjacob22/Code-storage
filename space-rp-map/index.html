@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Star Command — RP Map</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- CRT / display overlay effects -->
+  <div id="crt-overlay"></div>
+  <div id="scanlines"></div>
+  <div id="vignette"></div>
+
+  <!-- Main canvas -->
+  <canvas id="map-canvas"></canvas>
+
+  <!-- Top bar -->
+  <header id="top-bar">
+    <div class="bar-left">
+      <span class="logo">&#9733; STAR COMMAND</span>
+      <span class="status" id="mode-label">VIEWER MODE</span>
+    </div>
+    <div class="bar-right">
+      <button id="btn-toggle-admin" title="Toggle Admin Mode">ADMIN</button>
+      <button id="btn-reset-view" title="Reset camera">RESET VIEW</button>
+    </div>
+  </header>
+
+  <!-- Info tooltip (hover) -->
+  <div id="tooltip" class="panel hidden"></div>
+
+  <!-- System detail panel (click) -->
+  <div id="detail-panel" class="panel hidden">
+    <div class="panel-header">
+      <span id="detail-title">System</span>
+      <button class="panel-close" id="detail-close">&times;</button>
+    </div>
+    <div id="detail-body"></div>
+  </div>
+
+  <!-- Admin panel (right side) -->
+  <div id="admin-panel" class="panel hidden">
+    <div class="panel-header">
+      <span>ADMIN CONTROLS</span>
+    </div>
+    <div class="panel-body">
+      <!-- Admin password -->
+      <div id="admin-auth" class="admin-section">
+        <label>Access Code</label>
+        <input type="password" id="admin-password" placeholder="Enter code…">
+        <button id="btn-admin-login">AUTHENTICATE</button>
+        <div id="admin-auth-msg" class="msg"></div>
+      </div>
+
+      <!-- Admin tools (shown after auth) -->
+      <div id="admin-tools" class="hidden">
+        <!-- Tool mode selector -->
+        <div class="admin-section">
+          <label>Tool</label>
+          <div class="tool-buttons">
+            <button class="tool-btn active" data-tool="select" title="Select & Move">&#9995; Select</button>
+            <button class="tool-btn" data-tool="add-system" title="Add System">&#10010; System</button>
+            <button class="tool-btn" data-tool="add-connection" title="Add Connection">&#128279; Link</button>
+            <button class="tool-btn" data-tool="remove" title="Remove">&#10006; Remove</button>
+          </div>
+        </div>
+
+        <!-- Factions management -->
+        <div class="admin-section">
+          <label>Factions</label>
+          <div id="faction-list"></div>
+          <div class="inline-form">
+            <input type="text" id="faction-name-input" placeholder="Name">
+            <input type="color" id="faction-color-input" value="#00ffcc">
+            <button id="btn-add-faction">+</button>
+          </div>
+        </div>
+
+        <!-- Selected system editor -->
+        <div class="admin-section" id="system-editor" style="display:none;">
+          <label>Selected System</label>
+          <div class="field">
+            <span>Name</span>
+            <input type="text" id="sys-name-input">
+          </div>
+          <div class="field">
+            <span>Color</span>
+            <input type="color" id="sys-color-input" value="#ffffff">
+          </div>
+          <div class="field">
+            <span>Faction</span>
+            <select id="sys-faction-select"><option value="">None</option></select>
+          </div>
+          <div class="field">
+            <span>Chokepoint</span>
+            <input type="checkbox" id="sys-chokepoint-input">
+          </div>
+          <div class="field">
+            <span>Planets (<span id="planet-count">0</span>/5)</span>
+            <button id="btn-add-planet">+ Planet</button>
+          </div>
+          <div id="planet-list"></div>
+          <button id="btn-delete-system" class="danger-btn">DELETE SYSTEM</button>
+        </div>
+
+        <!-- Map actions -->
+        <div class="admin-section">
+          <label>Map</label>
+          <button id="btn-export">Export JSON</button>
+          <button id="btn-import">Import JSON</button>
+          <input type="file" id="import-file" accept=".json" style="display:none">
+          <button id="btn-set-password">Set Access Code</button>
+          <button id="btn-generate-map">Generate Sample Map</button>
+        </div>
+
+        <!-- Validation messages -->
+        <div class="admin-section">
+          <label>Validation</label>
+          <div id="validation-messages"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <footer id="bottom-bar">
+    <span id="coordinates">X: 0 Y: 0</span>
+    <span id="zoom-level">Zoom: 100%</span>
+    <span id="system-count">Systems: 0</span>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
